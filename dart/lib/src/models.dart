@@ -162,12 +162,15 @@ class DuedatecalculatorDataImportantDates {
 
 class DuedatecalculatorRequest {
   String lastPeriod;
+  int? cycleLength;
 
   DuedatecalculatorRequest({
     required this.lastPeriod,
+    this.cycleLength,
   });
 
   Map<String, dynamic> toJson() => {
       'last_period': lastPeriod,
+      if (cycleLength != null) 'cycle_length': cycleLength,
     };
 }

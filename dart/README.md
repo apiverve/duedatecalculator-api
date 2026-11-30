@@ -1,6 +1,6 @@
 # Due Date Calculator API - Dart/Flutter Client
 
-Due Date Calculator estimates pregnancy due dates using either last menstrual period or conception date, providing comprehensive pregnancy timeline information.
+Due Date Calculator estimates pregnancy due dates using either last menstrual period or conception date, providing comprehensive pregnancy timeline information. Automated estimate; not medical advice.
 
 [![pub package](https://img.shields.io/pub/v/apiverve_duedatecalculator.svg)](https://pub.dev/packages/apiverve_duedatecalculator)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -13,7 +13,7 @@ Add this to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  apiverve_duedatecalculator: ^1.2.6
+  apiverve_duedatecalculator: ^1.2.7
 ```
 
 Then run:
@@ -34,7 +34,8 @@ void main() async {
 
   try {
     final response = await client.execute({
-      'last_period': '2026-06-01'
+      'last_period': '2026-06-01',
+      'cycle_length': 28
     });
 
     print('Status: ${response.status}');

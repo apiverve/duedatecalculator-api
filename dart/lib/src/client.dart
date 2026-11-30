@@ -50,6 +50,7 @@ final _formatPatterns = {
 ///
 /// Parameters:
 /// * [lastPeriod] (required) - First day of last menstrual period (YYYY-MM-DD) [format: date]
+/// * [cycleLength] - Average menstrual cycle length in days (default 28). The due date, conception date and milestones move by cycle_length minus 28 days (modified Naegele rule) [min: 20, max: 45]
 class DuedatecalculatorClient {
   final String apiKey;
   final String baseUrl;
@@ -58,6 +59,7 @@ class DuedatecalculatorClient {
   /// Validation rules for parameters.
   static final Map<String, ValidationRule> _validationRules = <String, ValidationRule>{
     'last_period': ValidationRule(type: 'string', required: true, format: 'date'),
+    'cycle_length': ValidationRule(type: 'integer', required: false, min: 20, max: 45),
   };
 
   DuedatecalculatorClient(this.apiKey, {
