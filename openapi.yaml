@@ -4,7 +4,7 @@ info:
   description: >-
     Due Date Calculator estimates pregnancy due dates using either last
     menstrual period or conception date, providing comprehensive pregnancy
-    timeline information.
+    timeline information. Automated estimate; not medical advice.
   termsOfService: https://apiverve.com/terms/
   contact:
     name: APIVerve Support
@@ -30,6 +30,16 @@ paths:
           required: true
           description: First day of last menstrual period (YYYY-MM-DD)
           example: '2026-06-01'
+        - name: cycle_length
+          in: query
+          schema:
+            type: integer
+          required: false
+          description: >-
+            Average menstrual cycle length in days (default 28). The due date,
+            conception date and milestones move by cycle_length minus 28 days
+            (modified Naegele rule)
+          example: 28
       responses:
         '200':
           description: Successful Response

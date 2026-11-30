@@ -1,6 +1,6 @@
 # [Due Date Calculator API](https://apiverve.com/marketplace/duedatecalculator?utm_source&#x3D;github&amp;utm_medium&#x3D;referral&amp;utm_content&#x3D;readme)
 
-Due Date Calculator estimates pregnancy due dates using either last menstrual period or conception date, providing comprehensive pregnancy timeline information.
+Due Date Calculator estimates pregnancy due dates using either last menstrual period or conception date, providing comprehensive pregnancy timeline information. Automated estimate; not medical advice.
 
 The Due Date Calculator API provides a simple, reliable way to integrate due date calculator functionality into your applications. Built for developers who need production-ready due date calculator capabilities without the complexity of building from scratch.
 
@@ -31,7 +31,8 @@ The Due Date Calculator API provides a simple, reliable way to integrate due dat
 async function callDueDateCalculatorAPI() {
     try {
         const params = new URLSearchParams({
-            last_period: '2026-06-01'
+            last_period: '2026-06-01',
+            cycle_length: 28
         });
 
         const response = await fetch(`https://api.apiverve.com/v1/duedatecalculator?${params}`, {
@@ -54,7 +55,7 @@ callDueDateCalculatorAPI();
 ### Using cURL
 
 ```bash
-curl -X GET "https://api.apiverve.com/v1/duedatecalculator?last_period=2026-06-01" \
+curl -X GET "https://api.apiverve.com/v1/duedatecalculator?last_period=2026-06-01&cycle_length=28" \
   -H "x-api-key: YOUR_API_KEY_HERE"
 ```
 
