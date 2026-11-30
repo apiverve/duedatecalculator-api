@@ -1,6 +1,6 @@
 # Due Date Calculator API - PHP Package
 
-Due Date Calculator estimates pregnancy due dates using either last menstrual period or conception date, providing comprehensive pregnancy timeline information.
+Due Date Calculator estimates pregnancy due dates using either last menstrual period or conception date, providing comprehensive pregnancy timeline information. Automated estimate; not medical advice.
 
 ## Installation
 
@@ -27,7 +27,10 @@ use APIVerve\Duedatecalculator\Client;
 $client = new Client('YOUR_API_KEY');
 
 // Make a request
-$response = $client->execute(['last_period' => '2026-06-01']);
+$response = $client->execute([
+    'last_period' => '2026-06-01',
+    'cycle_length' => 28
+]);
 
 // Print the response
 print_r($response);
@@ -42,7 +45,7 @@ use APIVerve\Duedatecalculator\Exceptions\APIException;
 use APIVerve\Duedatecalculator\Exceptions\ValidationException;
 
 try {
-    $response = $client->execute(['last_period' => '2026-06-01']);
+    $response = $client->execute(['last_period' => '2026-06-01', 'cycle_length' => 28]);
     print_r($response['data']);
 } catch (ValidationException $e) {
     echo "Validation error: " . implode(', ', $e->getErrors());

@@ -15,7 +15,7 @@ use APIVerve\Duedatecalculator\Exceptions\ValidationException;
  * @example Basic usage
  * ```php
  * $client = new Client('your_api_key');
- * $response = $client->execute(['last_period' => '2026-06-01']);
+ * $response = $client->execute(['last_period' => '2026-06-01', 'cycle_length' => 28]);
  * print_r($response);
  * ```
  *
@@ -34,7 +34,8 @@ class Client
      * Validation rules for parameters
      */
     private const VALIDATION_RULES = [
-        'last_period' => ['type' => 'string', 'required' => true, 'format' => 'date']
+        'last_period' => ['type' => 'string', 'required' => true, 'format' => 'date'],
+        'cycle_length' => ['type' => 'integer', 'required' => false, 'min' => 20, 'max' => 45]
     ];
 
     /**
