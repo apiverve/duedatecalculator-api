@@ -1,7 +1,7 @@
 {
   "name": "@apiverve/duedatecalculator",
-  "version": "1.2.6",
-  "description": "Due Date Calculator estimates pregnancy due dates using either last menstrual period or conception date, providing comprehensive pregnancy timeline information.",
+  "version": "1.2.7",
+  "description": "Due Date Calculator estimates pregnancy due dates using either last menstrual period or conception date, providing comprehensive pregnancy timeline information. Automated estimate; not medical advice.",
   "main": "index.js",
   "types": "index.d.ts",
   "sideEffects": false,
@@ -41,7 +41,7 @@
     "dotenv": "^16.4.7"
   },
   "dependencies": {
-    "axios": "1.13.2",
+    "axios": "^1.21.1",
     "form-data": "^4.0.1"
   }
 }

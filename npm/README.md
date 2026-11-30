@@ -1,6 +1,6 @@
 # Due Date Calculator API
 
-Due Date Calculator estimates pregnancy due dates using either last menstrual period or conception date, providing comprehensive pregnancy timeline information.
+Due Date Calculator estimates pregnancy due dates using either last menstrual period or conception date, providing comprehensive pregnancy timeline information. Automated estimate; not medical advice.
 
 [![npm version](https://img.shields.io/npm/v/@apiverve/duedatecalculator.svg)](https://www.npmjs.com/package/@apiverve/duedatecalculator)
 
@@ -57,7 +57,8 @@ Using the API is simple. All you have to do is make a request. The API will retu
 
 ```javascript
 var query = {
-  last_period: "2026-06-01"
+  last_period: "2026-06-01",
+  cycle_length: 28
 };
 
 api.execute(query, function (error, data) {
@@ -77,7 +78,8 @@ You can also use promises to make requests. The API returns a promise that you c
 
 ```javascript
 var query = {
-  last_period: "2026-06-01"
+  last_period: "2026-06-01",
+  cycle_length: 28
 };
 
 api.execute(query)
@@ -98,7 +100,8 @@ You can also use async/await to make requests. The API returns a promise that yo
 ```javascript
 async function makeRequest() {
     var query = {
-  last_period: "2026-06-01"
+  last_period: "2026-06-01",
+  cycle_length: 28
 };
 
     try {

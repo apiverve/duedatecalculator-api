@@ -15,7 +15,8 @@ const api = new duedatecalculatorAPI({
 
 // Example query
 var query = {
-  last_period: "2026-06-01"
+  last_period: "2026-06-01",
+  cycle_length: 28
 };
 
 // Make the API request using callback

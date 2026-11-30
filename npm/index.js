@@ -30,7 +30,7 @@ class duedatecalculatorWrapper {
         this.baseURL = 'https://api.apiverve.com/v1/duedatecalculator';
 
         // Validation rules for parameters (generated from schema)
-        this.validationRules = {"last_period":{"type":"string","required":true,"format":"date"}};
+        this.validationRules = {"last_period":{"type":"string","required":true,"format":"date"},"cycle_length":{"type":"integer","required":false,"min":20,"max":45,"default":28}};
     }
 
     /**
