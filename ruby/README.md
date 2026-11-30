@@ -1,6 +1,6 @@
 # Due Date Calculator API - Ruby Gem
 
-Due Date Calculator estimates pregnancy due dates using either last menstrual period or conception date, providing comprehensive pregnancy timeline information.
+Due Date Calculator estimates pregnancy due dates using either last menstrual period or conception date, providing comprehensive pregnancy timeline information. Automated estimate; not medical advice.
 
 ## Installation
 
@@ -35,7 +35,10 @@ require 'apiverve_duedatecalculator'
 client = APIVerve::Duedatecalculator::Client.new(api_key: "YOUR_API_KEY")
 
 # Make a request
-response = client.execute({ last_period: "2026-06-01" })
+response = client.execute({
+  last_period: "2026-06-01",
+  cycle_length: 28
+})
 
 # Print the response
 puts response
@@ -46,7 +49,7 @@ puts response
 
 ```ruby
 begin
-  response = client.execute({ last_period: "2026-06-01" })
+  response = client.execute({ last_period: "2026-06-01", cycle_length: 28 })
   puts response["data"]
 rescue APIVerve::Duedatecalculator::ValidationError => e
   puts "Validation error: #{e.errors.join(', ')}"

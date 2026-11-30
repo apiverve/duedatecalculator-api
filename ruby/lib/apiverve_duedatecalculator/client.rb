@@ -10,7 +10,7 @@ module APIVerve
     #
     # @example Basic usage
     #   client = APIVerve::Duedatecalculator::Client.new(api_key: "your_api_key")
-    #   response = client.execute({ last_period: "2026-06-01" })
+    #   response = client.execute({ last_period: "2026-06-01", cycle_length: 28 })
     #   puts response
     #
     # @see https://apiverve.com/marketplace/duedatecalculator?utm_source=ruby&utm_medium=referral&utm_content=readme
@@ -19,7 +19,7 @@ module APIVerve
       DEFAULT_TIMEOUT = 30
 
       # Validation rules for parameters
-      VALIDATION_RULES = { 'last_period' => { type: 'string', required: true, format: 'date' } }
+      VALIDATION_RULES = { 'last_period' => { type: 'string', required: true, format: 'date' }, 'cycle_length' => { type: 'integer', required: false, min: 20, max: 45 } }
 
       # Format validation patterns
       FORMAT_PATTERNS = {
