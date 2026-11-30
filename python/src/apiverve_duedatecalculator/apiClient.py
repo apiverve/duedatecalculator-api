@@ -24,7 +24,8 @@ class ValidationError(DuedatecalculatorAPIClientError):
 class DuedatecalculatorAPIClient:
     # Validation rules for parameters (generated from schema)
     VALIDATION_RULES = {
-        "last_period": {"type": "string", "required": True, "format": "date"}
+        "last_period": {"type": "string", "required": True, "format": "date"},
+        "cycle_length": {"type": "integer", "required": False, "min": 20, "max": 45, "default": 28}
     }
 
     # Format validation patterns

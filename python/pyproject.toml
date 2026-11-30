@@ -1,10 +1,10 @@
 [project]
 name = "apiverve-duedatecalculator"
-version = "1.2.6"
+version = "1.2.7"
 authors = [
   { name="APIVerve", email="hello@apiverve.com" },
 ]
-description = "Due Date Calculator estimates pregnancy due dates using either last menstrual period or conception date, providing comprehensive pregnancy timeline information."
+description = "Due Date Calculator estimates pregnancy due dates using either last menstrual period or conception date, providing comprehensive pregnancy timeline information. Automated estimate; not medical advice."
 keywords = ["due date calculator", "pregnancy calculator", "conception date", "pregnancy weeks", "trimester calculator"]
 readme = "README.md"
 requires-python = ">=3.9"

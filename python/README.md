@@ -1,7 +1,7 @@
 Due Date Calculator API
 ============
 
-Due Date Calculator estimates pregnancy due dates using either last menstrual period or conception date, providing comprehensive pregnancy timeline information.
+Due Date Calculator estimates pregnancy due dates using either last menstrual period or conception date, providing comprehensive pregnancy timeline information. Automated estimate; not medical advice.
 
 
 [![PyPI version](https://img.shields.io/pypi/v/apiverve-duedatecalculator.svg)](https://pypi.org/project/apiverve-duedatecalculator/)
@@ -43,7 +43,10 @@ from apiverve_duedatecalculator.apiClient import DuedatecalculatorAPIClient
 # Initialize the client with your APIVerve API key
 api = DuedatecalculatorAPIClient("[YOUR_API_KEY]")
 
-query = { "last_period": "2026-06-01" }
+query = {
+    "last_period": "2026-06-01",
+    "cycle_length": 28
+}
 
 try:
     # Make the API call
@@ -81,7 +84,10 @@ Using the API client, you can perform requests to the API.
 ###### Define Query
 
 ```python
-query = { "last_period": "2026-06-01" }
+query = {
+    "last_period": "2026-06-01",
+    "cycle_length": 28
+}
 ```
 
 ###### Simple Request
@@ -144,7 +150,10 @@ from apiverve_duedatecalculator.apiClient import DuedatecalculatorAPIClient, Due
 
 api = DuedatecalculatorAPIClient("[YOUR_API_KEY]")
 
-query = { "last_period": "2026-06-01" }
+query = {
+    "last_period": "2026-06-01",
+    "cycle_length": 28
+}
 
 try:
     result = api.execute(query)
@@ -165,7 +174,10 @@ from apiverve_duedatecalculator.apiClient import DuedatecalculatorAPIClient, Due
 
 api = DuedatecalculatorAPIClient("[YOUR_API_KEY]")
 
-query = { "last_period": "2026-06-01" }
+query = {
+    "last_period": "2026-06-01",
+    "cycle_length": 28
+}
 
 try:
     result = api.execute(query)
@@ -199,7 +211,10 @@ The client supports the context manager protocol for automatic resource cleanup:
 ```python
 from apiverve_duedatecalculator.apiClient import DuedatecalculatorAPIClient, DuedatecalculatorAPIClientError
 
-query = { "last_period": "2026-06-01" }
+query = {
+    "last_period": "2026-06-01",
+    "cycle_length": 28
+}
 
 # Using context manager ensures proper cleanup
 with DuedatecalculatorAPIClient("[YOUR_API_KEY]") as api:
@@ -225,7 +240,10 @@ from apiverve_duedatecalculator.apiClient import DuedatecalculatorAPIClient
 # Enable debug mode
 api = DuedatecalculatorAPIClient("[YOUR_API_KEY]", debug=True)
 
-query = { "last_period": "2026-06-01" }
+query = {
+    "last_period": "2026-06-01",
+    "cycle_length": 28
+}
 
 # Debug information will be printed to console
 result = api.execute(query)
@@ -240,7 +258,10 @@ from apiverve_duedatecalculator.apiClient import DuedatecalculatorAPIClient
 
 api = DuedatecalculatorAPIClient("[YOUR_API_KEY]")
 
-query = { "last_period": "2026-06-01" }
+query = {
+    "last_period": "2026-06-01",
+    "cycle_length": 28
+}
 
 try:
     result = api.execute(query)
