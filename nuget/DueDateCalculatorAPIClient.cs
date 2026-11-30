@@ -67,7 +67,8 @@ namespace APIVerve.API.DueDateCalculator
         /// <summary>Validation rules for parameters</summary>
         private static readonly Dictionary<string, ValidationRule> _validationRules = new Dictionary<string, ValidationRule>
         {
-            { "last_period", new ValidationRule { Type = "string", Required = true, Format = "date" } }
+            { "last_period", new ValidationRule { Type = "string", Required = true, Format = "date" } },
+            { "cycle_length", new ValidationRule { Type = "integer", Required = false, Min = 20, Max = 45 } }
         };
 
         /// <summary>Format validation patterns</summary>
