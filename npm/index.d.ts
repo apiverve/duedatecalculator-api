@@ -26,12 +26,14 @@ declare module '@apiverve/duedatecalculator' {
 
   interface DueDateCalculatorData {
       calculationMethod:       null | string;
+      cycleLength:             number | null;
+      cycleAdjustmentDays:     number | null;
       lastPeriodDate:          Date | null;
       estimatedConceptionDate: Date | null;
       dueDate:                 Date | null;
       currentProgress:         CurrentProgress;
       timeUntilDue:            TimeUntilDue;
-      upcomingMilestones:      any[];
+      upcomingMilestones:      UpcomingMilestone[];
       importantDates:          ImportantDates;
       disclaimer:              null | string;
   }
@@ -43,6 +45,7 @@ declare module '@apiverve/duedatecalculator' {
       formatted:          null | string;
       trimester:          number | null;
       percentageComplete: number | null;
+      pregnancyEnded:     boolean | null;
   }
   
   interface ImportantDates {
@@ -57,6 +60,13 @@ declare module '@apiverve/duedatecalculator' {
       daysExtra: number | null;
       formatted: null | string;
       isOverdue: boolean | null;
+  }
+  
+  interface UpcomingMilestone {
+      week:        number | null;
+      description: null | string;
+      date:        Date | null;
+      weeksAway:   number | null;
   }
 
   export default class duedatecalculatorWrapper {
