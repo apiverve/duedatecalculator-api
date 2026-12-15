@@ -57,17 +57,21 @@ class PremiumInfo {
 
 class DuedatecalculatorData {
   String? calculationMethod;
+  num? cycleLength;
+  num? cycleAdjustmentDays;
   String? lastPeriodDate;
   String? estimatedConceptionDate;
   String? dueDate;
   DuedatecalculatorDataCurrentProgress? currentProgress;
   DuedatecalculatorDataTimeUntilDue? timeUntilDue;
-  List<dynamic>? upcomingMilestones;
+  List<DuedatecalculatorDataUpcomingMilestonesItem>? upcomingMilestones;
   DuedatecalculatorDataImportantDates? importantDates;
   String? disclaimer;
 
   DuedatecalculatorData({
     this.calculationMethod,
+    this.cycleLength,
+    this.cycleAdjustmentDays,
     this.lastPeriodDate,
     this.estimatedConceptionDate,
     this.dueDate,
@@ -80,12 +84,14 @@ class DuedatecalculatorData {
 
   factory DuedatecalculatorData.fromJson(Map<String, dynamic> json) => DuedatecalculatorData(
       calculationMethod: json['calculation_method'],
+      cycleLength: json['cycle_length'],
+      cycleAdjustmentDays: json['cycle_adjustment_days'],
       lastPeriodDate: json['last_period_date'],
       estimatedConceptionDate: json['estimated_conception_date'],
       dueDate: json['due_date'],
       currentProgress: json['current_progress'] != null ? DuedatecalculatorDataCurrentProgress.fromJson(json['current_progress']) : null,
       timeUntilDue: json['time_until_due'] != null ? DuedatecalculatorDataTimeUntilDue.fromJson(json['time_until_due']) : null,
-      upcomingMilestones: (json['upcoming_milestones'] as List?)?.cast<dynamic>(),
+      upcomingMilestones: (json['upcoming_milestones'] as List?)?.map((e) => DuedatecalculatorDataUpcomingMilestonesItem.fromJson(e)).toList(),
       importantDates: json['important_dates'] != null ? DuedatecalculatorDataImportantDates.fromJson(json['important_dates']) : null,
       disclaimer: json['disclaimer'],
     );
@@ -98,6 +104,7 @@ class DuedatecalculatorDataCurrentProgress {
   String? formatted;
   num? trimester;
   num? percentageComplete;
+  bool? pregnancyEnded;
 
   DuedatecalculatorDataCurrentProgress({
     this.daysPregnant,
@@ -106,6 +113,7 @@ class DuedatecalculatorDataCurrentProgress {
     this.formatted,
     this.trimester,
     this.percentageComplete,
+    this.pregnancyEnded,
   });
 
   factory DuedatecalculatorDataCurrentProgress.fromJson(Map<String, dynamic> json) => DuedatecalculatorDataCurrentProgress(
@@ -115,6 +123,7 @@ class DuedatecalculatorDataCurrentProgress {
       formatted: json['formatted'],
       trimester: json['trimester'],
       percentageComplete: json['percentage_complete'],
+      pregnancyEnded: json['pregnancy_ended'],
     );
 }
 
@@ -139,6 +148,27 @@ class DuedatecalculatorDataTimeUntilDue {
       daysExtra: json['days_extra'],
       formatted: json['formatted'],
       isOverdue: json['is_overdue'],
+    );
+}
+
+class DuedatecalculatorDataUpcomingMilestonesItem {
+  num? week;
+  String? description;
+  String? date;
+  num? weeksAway;
+
+  DuedatecalculatorDataUpcomingMilestonesItem({
+    this.week,
+    this.description,
+    this.date,
+    this.weeksAway,
+  });
+
+  factory DuedatecalculatorDataUpcomingMilestonesItem.fromJson(Map<String, dynamic> json) => DuedatecalculatorDataUpcomingMilestonesItem(
+      week: json['week'],
+      description: json['description'],
+      date: json['date'],
+      weeksAway: json['weeks_away'],
     );
 }
 
