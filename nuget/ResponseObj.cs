@@ -35,6 +35,12 @@ namespace APIVerve.API.DueDateCalculator
         [JsonProperty("calculation_method")]
         public string CalculationMethod { get; set; }
 
+        [JsonProperty("cycle_length")]
+        public long? CycleLength { get; set; }
+
+        [JsonProperty("cycle_adjustment_days")]
+        public long? CycleAdjustmentDays { get; set; }
+
         [JsonProperty("last_period_date")]
         public DateTimeOffset? LastPeriodDate { get; set; }
 
@@ -51,7 +57,7 @@ namespace APIVerve.API.DueDateCalculator
         public TimeUntilDue TimeUntilDue { get; set; }
 
         [JsonProperty("upcoming_milestones")]
-        public object[] UpcomingMilestones { get; set; }
+        public UpcomingMilestone[] UpcomingMilestones { get; set; }
 
         [JsonProperty("important_dates")]
         public ImportantDates ImportantDates { get; set; }
@@ -79,6 +85,9 @@ namespace APIVerve.API.DueDateCalculator
 
         [JsonProperty("percentage_complete")]
         public double? PercentageComplete { get; set; }
+
+        [JsonProperty("pregnancy_ended")]
+        public bool? PregnancyEnded { get; set; }
     }
 
     public partial class ImportantDates
@@ -109,6 +118,21 @@ namespace APIVerve.API.DueDateCalculator
 
         [JsonProperty("is_overdue")]
         public bool? IsOverdue { get; set; }
+    }
+
+    public partial class UpcomingMilestone
+    {
+        [JsonProperty("week")]
+        public long? Week { get; set; }
+
+        [JsonProperty("description")]
+        public string Description { get; set; }
+
+        [JsonProperty("date")]
+        public DateTimeOffset? Date { get; set; }
+
+        [JsonProperty("weeks_away")]
+        public long? WeeksAway { get; set; }
     }
 
     public partial class Premium

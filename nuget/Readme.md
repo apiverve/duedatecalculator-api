@@ -376,29 +376,51 @@ using (var apiClient = new DueDateCalculatorAPIClient("[YOUR_API_KEY]"))
   "error": null,
   "data": {
     "calculation_method": "last_period",
-    "last_period_date": "2024-01-01",
-    "estimated_conception_date": "2024-01-15",
-    "due_date": "2024-10-07",
+    "cycle_length": 28,
+    "cycle_adjustment_days": 0,
+    "last_period_date": "2026-06-01",
+    "estimated_conception_date": "2026-06-15",
+    "due_date": "2027-03-08",
     "current_progress": {
-      "days_pregnant": 715,
-      "weeks_pregnant": 102,
-      "days_into_week": 1,
-      "formatted": "102 weeks, 1 days",
-      "trimester": 3,
-      "percentage_complete": 255.36
+      "days_pregnant": 191,
+      "weeks_pregnant": 27,
+      "days_into_week": 2,
+      "formatted": "27 weeks, 2 days",
+      "trimester": 2,
+      "percentage_complete": 68.21,
+      "pregnancy_ended": false
     },
     "time_until_due": {
-      "days": 0,
-      "weeks": 0,
-      "days_extra": 0,
-      "formatted": "Past due date",
-      "is_overdue": true
+      "days": 89,
+      "weeks": 12,
+      "days_extra": 5,
+      "formatted": "12 weeks, 5 days",
+      "is_overdue": false
     },
-    "upcoming_milestones": [],
+    "upcoming_milestones": [
+      {
+        "week": 28,
+        "description": "Third trimester begins",
+        "date": "2026-12-14",
+        "weeks_away": 1
+      },
+      {
+        "week": 32,
+        "description": "Baby practices breathing movements",
+        "date": "2027-01-11",
+        "weeks_away": 5
+      },
+      {
+        "week": 37,
+        "description": "Full term begins",
+        "date": "2027-02-15",
+        "weeks_away": 10
+      }
+    ],
     "important_dates": {
-      "end_first_trimester": "2024-04-01",
-      "end_second_trimester": "2024-07-08",
-      "full_term_begins": "2024-09-16"
+      "end_first_trimester": "2026-08-31",
+      "end_second_trimester": "2026-12-07",
+      "full_term_begins": "2027-02-15"
     },
     "disclaimer": "This is an estimate only. Due dates can vary. Consult your healthcare provider for medical advice."
   }
